@@ -82,6 +82,9 @@ def validate_payload(files):
     info = f"pipspool-{version}.dist-info"
     expected = {"pipspool/__init__.py", "pipspool/artwork.py",
                 f"{info}/METADATA", f"{info}/WHEEL", f"{info}/RECORD", f"{info}/top_level.txt", f"{info}/LICENSE"}
+    has_profile_recovery = tuple(map(int, version.split("."))) >= (2, 2, 35)
+    if has_profile_recovery:
+        expected.add("pipspool/profile_recovery.py")
     assets = {f"pipspool/assets/a{index:02d}.webp"
               for index in range(BUNDLED_ARTWORK_COUNT)}
     catalogs = {f"pipspool/locales/{locale}.json" for locale in BUNDLED_LOCALES}
@@ -129,6 +132,8 @@ def validate_payload(files):
                     raise ValueError("Development data in stable source")
         source = archive.read("pipspool/__init__.py").decode("utf-8")
         tree = ast.parse(source)
+        if has_profile_recovery and literal_manifest(tree, "BUNDLED_MODULES") != ("profile_recovery",):
+            raise ValueError("Unexpected stable helper manifest")
         count = literal_manifest(tree, "BUNDLED_ARTWORK_COUNT")
         locales = literal_manifest(tree, "BUNDLED_LOCALES")
         if type(count) is not int or count != BUNDLED_ARTWORK_COUNT:

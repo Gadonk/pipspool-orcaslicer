@@ -13,21 +13,19 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## Current release: 2.2.34
+## Current release: 2.2.35
 
-If you use only Direct Drive Standard (SF) and High Flow (HF), saving your
-filament preset in OrcaSlicer 2.5.2 could leave PipSpool unable to sync it.
-PipSpool now recovers the two affected settings when it can verify their values
-for the excluded variants. Thanks to CroVlado for reporting this.
+If you keep only Direct Drive Standard (SF) and High Flow (HF), you can sync a
+profile saved by OrcaSlicer 2.5.3 that includes a retraction distance at an
+extruder change. PipSpool keeps your selected values and checks the backup or
+parent preset before restoring values for hidden variants.
 
-Ordinary sync now keeps different nozzle temperatures you have saved for
-individual extruder variants, for both the first layer and subsequent layers.
-If you select either nozzle temperature for advanced sync, PipSpool matches
-values by extruder variant and flags ambiguous changes for review.
-If an earlier sync replaced those temperatures with a single value, restore the
-affected settings from a known-good profile or backup.
+This update also protects per-variant minimum fan speeds and maximum volumetric
+speeds, keeps inherited settings when restoring all variants, and preserves
+printer-specific copies and displaced profile backups. On older Spoolman servers,
+PipSpool stops advanced writes that could erase unrelated custom fields.
 
-[See the 2.2.34 changelog](CHANGELOG.md#2234---2026-11-26)
+[See the 2.2.35 changelog](CHANGELOG.md#2235---2026-11-29)
 
 ## At a glance
 
@@ -108,11 +106,14 @@ excluded tuning are retained. Backing belongs to the original profile path and
 Spoolman server; a mismatch blocks that profile's write rather than reusing
 another profile's data.
 
-Narrowed profiles contain materialized tuning so parent inheritance cannot bring
-excluded variants back on reload. Restoring All keeps the full values and parent;
-it does not recreate the original sparse inheritance text. Unsupported parent
-includes, incomplete identities or ambiguous vectors preserve the affected file
-and produce an error. Shared-Filament and per-variant conflicts still require a
+A filtered profile stores its selected values explicitly. For profiles first
+filtered with 2.2.35, restoring **All variants** also restores settings that
+came from the parent, so future parent changes can take effect. Your explicit
+edits stay in the profile. For older backups, PipSpool keeps explicit values
+when it cannot verify which settings originally came from the parent.
+Regenerating a deleted profile preserves the displaced backup under
+`pipspool/variant-profiles/recovery/`. Unsupported parent includes, incomplete
+identities or ambiguous values preserve the affected file and produce an error. Shared-Filament and per-variant conflicts still require a
 supported resolution before affected writes.
 
 Automated regression and simulated-browser checks passed. Native Orca reload,
@@ -253,7 +254,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-2.2.34-py3-none-any.whl` from the
+1. Download `pipspool-2.2.35-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
@@ -383,8 +384,8 @@ Suggestions and reproducible test cases are welcome in
 
 ## Compatibility
 
-PipSpool 2.2.34 supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
-and macOS Apple Silicon. Use OrcaSlicer 2.5.0 or a compatible RC build for
+PipSpool 2.2.35 supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
+and macOS Apple Silicon. Use OrcaSlicer 2.5.3, 2.5.0–2.5.2, or a compatible RC build for
 consolidated permission requests and automatic background inventory loading.
 Compatibility guards retain manual synchronization and the existing first-use
 permission flow on older plugin-capable builds.
@@ -534,7 +535,7 @@ times depend on the server and still need native Orca measurement.
 
 ## Privacy and release safety
 
-Version 2.2.34 uses one universal wheel of about 4 MB, with bundled artwork and
+Version 2.2.35 uses one universal wheel of about 4 MB, with bundled artwork and
 six translation catalogs stored as separate local package resources. Interface
 translation uses these bundled files without an external translation service.
 Release workflows validate the wheel's metadata, file hashes, source, resources

@@ -2,6 +2,21 @@
 
 All notable PipSpool changes are documented here.
 
+## [2.2.35] - 2026-11-29
+
+### Changes in 2.2.35
+
+- Fix the sync error reported by CroVlado after saving a profile with only Direct Drive SF and HF in OrcaSlicer 2.5.3. PipSpool keeps the visible retraction distances and recovers the excluded variants from a verified backup, matching parent or Orca's defined default. Ambiguous values still stop the sync.
+- Keep minimum fan speeds and maximum volumetric speeds distinct across extruder variants. A single legacy Spoolman flow limit can no longer overwrite different saved SF/HF calibrations. Conflicting edits remain available for review. [Issue #26](https://github.com/Gadonk/pipspool-orcaslicer/issues/26)
+- Preserve inherited settings when switching newly filtered profiles back to **All variants**. Regenerating a deleted spool profile preserves its displaced backup and avoids writing old inherited values into the new profile. Protect printer-specific copies of the same spool, overlapping syncs, and saves with long profile names.
+- Protect unrelated Spoolman custom fields during advanced sync, cleanup and field migration. Partial Filament updates require Spoolman 0.26.0 or later and partial Spool updates require 0.22.0 or later. When the server cannot confirm safe updates, **From Spoolman** and create-only sync are still available.
+- Use the first valid colour from a multicolour spool for its Orca preset and existing single-colour swatch. A malformed palette preserves the existing preset colour.
+- Shorten the German sync buttons to **Sync-Vorschau** and **Synchronisieren** and allow the action row to fit the available width.
+
+If an older sync already overwrote calibration values, restore them from a known-good profile or backup.
+
+[Full changelog](https://github.com/Gadonk/pipspool-orcaslicer/blob/main/CHANGELOG.md)
+
 ## [2.2.34] - 2026-11-26
 
 ### Changes in 2.2.34
