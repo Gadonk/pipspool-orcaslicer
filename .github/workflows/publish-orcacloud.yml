@@ -12,7 +12,7 @@ jobs:
   publish:
     # 2.2.4 was entered manually in Orca Cloud while a previous update was
     # awaiting review. Later releases continue to publish normally.
-    if: github.event.release.tag_name != 'v2.2.4'
+    if: github.event.release.prerelease == false && github.event.release.tag_name != 'v2.2.4'
     runs-on: ubuntu-latest
     steps:
       - name: Check out release
@@ -39,23 +39,31 @@ jobs:
             echo EOF
           } >> "$GITHUB_ENV"
 
+      - name: Update the release heading in the current PipSpool listing
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 2 --max-time 30 \
+            -H 'Accept: application/json' -H 'Cache-Control: no-cache' \
+            'https://api.orcaslicer.com/api/v1/plugins/share/307e8d28bfef' \
+            -o "$RUNNER_TEMP/pipspool-listing.json"
+          python3 .github/scripts/orca_release_listing.py "$PIPSPOOL_VERSION" \
+            "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/pipspool-listing.json" "$RUNNER_TEMP/pipspool-release.json"
+
       - name: Publish release to OrcaCloud
         shell: bash
         run: |
           set -euo pipefail
-          oidc_token="$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=orcacloud" | jq -r .value)"
-          changelog="$(jq -r '.release.body // ""' "$GITHUB_EVENT_PATH" | head -c 4000)"
-          metadata="$(jq -cn --arg version "$PIPSPOOL_VERSION" --arg changelog "$changelog" \
-            '{version: $version} + (if $changelog == "" then {} else {changelog: $changelog} end)')"
-          args=(--form-string "metadata=$metadata")
+          oidc_token="$(curl --fail -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=orcacloud" | jq -er .value)"
+          args=(-F "metadata=<$RUNNER_TEMP/pipspool-release.json")
           for file in $PLUGIN_FILES; do
             args+=(-F "files=@$file")
           done
           status="$(curl -sS -o response.json -w '%{http_code}' \
             -H "Authorization: Bearer $oidc_token" \
             "${args[@]}" \
-            https://api.orcaslicer.com/api/v1/plugin-publish/releases)"
+            https://api.orcaslicer.com/api/v1/plugin-publish/plugins/3673f4fa-5691-4fae-9f20-f2507bd74c30/releases)"
           # Orca Cloud's full scan response is intended for the plugin owner.
           if [ "$status" = "201" ] || [ "$status" = "202" ]; then
             jq -c --arg status "$status" '{status: $status, version, level: .security.level}' response.json

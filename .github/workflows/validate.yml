@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Validate stable wheel, resources and upload size
         run: python .github/scripts/check_release_payload.py
+      - name: Verify the Orca Cloud release listing
+        run: python -m unittest discover -s .github/scripts -p "test_orca_release_listing.py" -v
