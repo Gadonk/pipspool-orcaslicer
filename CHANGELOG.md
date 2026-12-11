@@ -2,6 +2,14 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.1] - 2026-12-11
+
+The PipSpool wheel now imports its bundled helpers directly from its own Python package. This removes the standalone development loader and its writes to Python’s shared module table from the wheel.
+
+Settings migration checks known PipSpool installation folders, skips redirected files and folders, and gives newer settings precedence when recovering multiple copies.
+
+GitHub release logs now show the Orca Cloud publish status, version and risk level. Detailed scan reports stay with the plugin owner.
+
 ## [3.0.0] - 2026-12-11
 
 ### Changes in 3.0.0

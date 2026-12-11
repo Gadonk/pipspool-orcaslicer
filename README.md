@@ -13,7 +13,7 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.0
+## PipSpool 3.0.1
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
@@ -24,7 +24,11 @@ printer in **Live Link**, then turn on the experimental stock check. If you use
 the same roll on several machines, you can also keep separate printer and nozzle
 calibrations in Spoolman and choose the matching profile in Orca.
 
-[Get started](#install-and-connect) · [Changes in 3.0.0](CHANGELOG.md#300---2026-12-11)
+In 3.0.1, the release wheel loads its helpers directly from the PipSpool package.
+When upgrading an older installation, PipSpool looks for saved settings in its
+own installation folders.
+
+[Get started](#install-and-connect) · [Changes in 3.0.1](CHANGELOG.md#301---2026-12-11)
 
 ## At a glance
 
@@ -333,7 +337,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.0-py3-none-any.whl` from the
+1. Download `pipspool-3.0.1-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
@@ -472,7 +476,7 @@ Suggestions and reproducible test cases are welcome in
 
 ## Compatibility
 
-PipSpool 3.0.0 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
+PipSpool 3.0.1 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
 and macOS Apple Silicon. Use OrcaSlicer 2.5.3, 2.5.0–2.5.2, or a compatible RC build for
 consolidated permission requests and automatic background inventory loading.
 Compatibility guards retain manual synchronization and the existing first-use
@@ -623,7 +627,7 @@ times depend on the server and still need native Orca measurement.
 
 ## Privacy and release safety
 
-Version 3.0.0 uses one universal wheel of about 4 MB, with bundled artwork and
+Version 3.0.1 uses one universal wheel of about 4 MB, with bundled artwork and
 six translation catalogs stored as separate local package resources. Interface
 translation uses these bundled files without an external translation service.
 Release workflows validate the wheel's metadata, file hashes, source, resources

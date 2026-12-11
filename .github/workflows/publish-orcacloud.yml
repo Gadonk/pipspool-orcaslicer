@@ -56,9 +56,11 @@ jobs:
             -H "Authorization: Bearer $oidc_token" \
             "${args[@]}" \
             https://api.orcaslicer.com/api/v1/plugin-publish/releases)"
-          cat response.json
-          echo
+          # Orca Cloud's full scan response is intended for the plugin owner.
           if [ "$status" = "201" ] || [ "$status" = "202" ]; then
+            jq -c --arg status "$status" '{status: $status, version, level: .security.level}' response.json
             exit 0
           fi
+          echo "Orca Cloud publish failed with HTTP $status" >&2
+          jq -r '(.error.code? // .code? // .error?) | strings | select(test("^[A-Z][A-Z0-9_]{0,63}$"))' response.json >&2 2>/dev/null || true
           exit 1
