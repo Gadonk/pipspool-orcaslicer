@@ -2,6 +2,23 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.0] - 2026-12-11
+
+### Changes in 3.0.0
+
+- **Find a roll in the new workspace.** Connection status and numbered toolheads stay at the top of every tab. Spools show their colours and remaining grams. Multicolour rolls show the full palette in PipSpool and use the first colour for the Orca preset. In **Settings → Display**, choose your layout width or hide empty gate tiles while keeping the original gate numbers.
+- **See what your printer reports.** Live Link reads local status from Bambu LAN, Klipper/Moonraker, OctoPrint and PrusaLink. Happy Hare can report individual gates. OctoPrint spool IDs require its Spoolman plugin. PrusaLink supplies printer status. Identity, presence and loaded state appear separately.
+- **Identify RFID spools.** Look up a stored tag or match a printer-reported tag to an active spool. When the printer confirms filament is present or loaded and reports a new hardware tag, link an existing spool or add a new one against an existing Filament.
+- **Check whether the roll will finish the print.** Enable **Check stock after slicing (experimental)** and keep PipSpool open. On supported OrcaSlicer 2.5.0–2.5.3 slices, SliceSync compares estimated grams per spool with stock and your reserve. Review verified slot assignments before explicitly applying a recorded loadout to Spoolman. The printer integration handles active-spool tracking and filament consumption.
+- **Keep different calibrations for the same roll.** Share flow ratio, pressure advance, maximum volumetric speed and XY/Z shrinkage for each spool, printer preset and nozzle diameter. You can choose an installed system filament preset as the base for a new calibration and keep the ordinary spool profile portable. Select the matching calibration manually in Orca. [Printer-specific bases, #28](https://github.com/Gadonk/pipspool-orcaslicer/issues/28) · [XY/Z shrinkage, #29](https://github.com/Gadonk/pipspool-orcaslicer/issues/29)
+- **Protect saved profiles during sync.** PipSpool checks inherited fan, flow, volumetric speed and pressure advance against the profile’s own parent. Saved Direct Drive SF/HF values and hidden variants keep their own tuning when the mapping can be verified. Ambiguous values stay protected. A saved preset that inherits from a managed profile also protects its parent during rename and cleanup.
+- **Set the number of digits in new spool profile names.** In **Settings → Display → Profile naming**, set **Minimum spool ID digits** from 0 to 10. The default 0 keeps the usual `(#4)`. Select 3 to create spool 4 as `(#004)`. Changing only this setting preserves existing names and Spoolman IDs. [Issue #30](https://github.com/Gadonk/pipspool-orcaslicer/issues/30)
+- **Try two opt-in Orca tools.** Experimental profile loading can add eligible new spool presets to Orca’s chooser without a restart. **Apply U1 loadout** previews recorded toolheads and selects verified presets for the active Snapmaker U1 project slots.
+
+**Compatibility and testing.** RFID add/link, recorded-loadout writes and calibration sharing support Spoolman 0.27.0 and 0.27.1. In the Windows OrcaSlicer 2.5.3 editor, saving SF pressure advance from 0.02 to 0.075 with only SF/HF visible produced a per-variant update in two-way Sync Preview. HF stayed at 0.03. A separate check against the saved profile and its backup verified all 124 hidden values. This used synthetic Spoolman inventory and stopped at Preview. Native Orca slices also exercised the stock and calibration checks. Physical printer, tag-reader and U1 workflows still need hardware confirmation. Orca may install NumPy on first activation.
+
+[Full changelog](https://github.com/Gadonk/pipspool-orcaslicer/blob/main/CHANGELOG.md)
+
 ## [2.2.35] - 2026-11-29
 
 ### Changes in 2.2.35

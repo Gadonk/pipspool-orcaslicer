@@ -10,12 +10,19 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import sys
+import tomllib
 import zipfile
 
 MAX_PAYLOAD_BYTES = 50_000_000
 MULTIPART_ALLOWANCE_BYTES = 64 * 1024
 BUNDLED_ARTWORK_COUNT = 28
 BUNDLED_LOCALES = ("en", "de", "fr", "es", "pt_BR", "ru")
+V3_MODULES = ('printer_integration', 'printer_links_transport', 'orca_slice_evidence', 'orca_slice_context', 'recorded_loadout', 'workspace_ui', 'rfid_onboarding', 'printer_calibration')
+V3_DEPENDENCIES = ["numpy>=1.26.4,<3"]
+MAX_V3_ENTRY_BYTES = 550_000
+MAX_V3_HELPER_BYTES = 500_000
+MAX_V3_RUNTIME_BYTES = 1_000_000
+MAX_V3_WHEEL_BYTES = 5_000_000
 PLACEHOLDERS = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
@@ -83,8 +90,9 @@ def validate_payload(files):
     expected = {"pipspool/__init__.py", "pipspool/artwork.py",
                 f"{info}/METADATA", f"{info}/WHEEL", f"{info}/RECORD", f"{info}/top_level.txt", f"{info}/LICENSE"}
     has_profile_recovery = tuple(map(int, version.split("."))) >= (2, 2, 35)
-    if has_profile_recovery:
-        expected.add("pipspool/profile_recovery.py")
+    is_v3 = tuple(map(int, version.split("."))) >= (3, 0, 0)
+    modules = V3_MODULES if is_v3 else (("profile_recovery",) if has_profile_recovery else ())
+    expected.update(f"pipspool/{name}.py" for name in modules)
     assets = {f"pipspool/assets/a{index:02d}.webp"
               for index in range(BUNDLED_ARTWORK_COUNT)}
     catalogs = {f"pipspool/locales/{locale}.json" for locale in BUNDLED_LOCALES}
@@ -102,7 +110,8 @@ def validate_payload(files):
                 raise ValueError("Unsafe wheel path")
         metadata = BytesParser().parsebytes(archive.read(f"{info}/METADATA"))
         if (metadata["Name"] != "PipSpool" or metadata["Version"] != version
-                or metadata["Requires-Python"] != ">=3.12" or metadata.get_all("Requires-Dist")):
+                or metadata["Requires-Python"] != ">=3.12"
+                or metadata.get_all("Requires-Dist", []) != (V3_DEPENDENCIES if is_v3 else [])):
             raise ValueError("Invalid plugin metadata")
         wheel_meta = BytesParser().parsebytes(archive.read(f"{info}/WHEEL"))
         if wheel_meta.get_all("Tag") != ["py3-none-any"] or wheel_meta["Root-Is-Purelib"] != "true":
@@ -132,7 +141,28 @@ def validate_payload(files):
                     raise ValueError("Development data in stable source")
         source = archive.read("pipspool/__init__.py").decode("utf-8")
         tree = ast.parse(source)
-        if has_profile_recovery and literal_manifest(tree, "BUNDLED_MODULES") != ("profile_recovery",):
+        if is_v3:
+            if wheel.stat().st_size > MAX_V3_WHEEL_BYTES or len(source.encode("utf-8")) >= MAX_V3_ENTRY_BYTES:
+                raise ValueError("V3 wheel or entry exceeds its safety budget")
+            helper_sizes = [len(archive.read(f"pipspool/{name}.py")) for name in modules]
+            if any(size > 150_000 for size in helper_sizes) or sum(helper_sizes) > MAX_V3_HELPER_BYTES:
+                raise ValueError("V3 helper source exceeds its safety budget")
+            if sum(item.file_size for item in archive.infolist() if item.filename.endswith(".py")) > MAX_V3_RUNTIME_BYTES:
+                raise ValueError("V3 Python runtime exceeds its safety budget")
+            script_lines = source.splitlines()
+            if script_lines.count("# /// script") != 1:
+                raise ValueError("Expected one script metadata block")
+            start = script_lines.index("# /// script") + 1
+            end = script_lines.index("# ///", start)
+            if any(not line.startswith("#") for line in script_lines[start:end]):
+                raise ValueError("Invalid script metadata block")
+            script = tomllib.loads("\n".join(line[2:] if line.startswith("# ") else line[1:] for line in script_lines[start:end]))
+            if script.get("requires-python") != ">=3.12" or script.get("dependencies") != V3_DEPENDENCIES:
+                raise ValueError("Script dependency metadata differs from the wheel")
+            plugin = script.get("tool", {}).get("orcaslicer", {}).get("plugin", {})
+            if plugin.get("name") != "PipSpool" or plugin.get("version") != version:
+                raise ValueError("Incorrect script plugin identity")
+        if modules and literal_manifest(tree, "BUNDLED_MODULES") != modules:
             raise ValueError("Unexpected stable helper manifest")
         count = literal_manifest(tree, "BUNDLED_ARTWORK_COUNT")
         locales = literal_manifest(tree, "BUNDLED_LOCALES")

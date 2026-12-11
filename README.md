@@ -13,19 +13,18 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## Current release: 2.2.35
+## PipSpool 3.0.0
 
-If you keep only Direct Drive Standard (SF) and High Flow (HF), you can sync a
-profile saved by OrcaSlicer 2.5.3 that includes a retraction distance at an
-extruder change. PipSpool keeps your selected values and checks the backup or
-parent preset before restoring values for hidden variants.
+Open **Spools** to see each roll’s colours and remaining grams. The connection
+status and numbered toolheads stay at the top as you switch between **Overview**,
+**Spools**, **Live Link**, **SliceSync** and **RFID lookup**.
 
-This update also protects per-variant minimum fan speeds and maximum volumetric
-speeds, keeps inherited settings when restoring all variants, and preserves
-printer-specific copies and displaced profile backups. On older Spoolman servers,
-PipSpool stops advanced writes that could erase unrelated custom fields.
+Want to know whether the roll on your printer can finish a plate? Connect the
+printer in **Live Link**, then turn on the experimental stock check. If you use
+the same roll on several machines, you can also keep separate printer and nozzle
+calibrations in Spoolman and choose the matching profile in Orca.
 
-[See the 2.2.35 changelog](CHANGELOG.md#2235---2026-11-29)
+[Get started](#install-and-connect) · [Changes in 3.0.0](CHANGELOG.md#300---2026-12-11)
 
 ## At a glance
 
@@ -33,7 +32,8 @@ PipSpool stops advanced writes that could erase unrelated custom fields.
 - Stable spool-ID matching, so updates and renames do not create duplicates.
 - Lifecycle-aware refreshes after supported Orca preset and project events, with
   a compatibility path for older Orca builds.
-- Automatic removal of the matching profile when a spool is archived.
+- Cleanup of archived spool profiles, with protection for saved presets that
+  still inherit from them.
 - Configurable profile naming, with `(#42) PLA Galaxy Blue - Manufacturer - PipSpool`
   retained as the default and a mandatory spool ID for safe matching.
 - Inventory nozzle temperature from Spoolman, with distinct saved Orca nozzle
@@ -107,7 +107,7 @@ Spoolman server; a mismatch blocks that profile's write rather than reusing
 another profile's data.
 
 A filtered profile stores its selected values explicitly. For profiles first
-filtered with 2.2.35, restoring **All variants** also restores settings that
+filtered with 2.2.35 or later, restoring **All variants** also restores settings that
 came from the parent, so future parent changes can take effect. Your explicit
 edits stay in the profile. For older backups, PipSpool keeps explicit values
 when it cannot verify which settings originally came from the parent.
@@ -116,8 +116,11 @@ Regenerating a deleted profile preserves the displaced backup under
 identities or ambiguous values preserve the affected file and produce an error. Shared-Filament and per-variant conflicts still require a
 supported resolution before affected writes.
 
-Automated regression and simulated-browser checks passed. Native Orca reload,
-cross-platform permissions and real printer workflows still need user feedback.
+In Windows OrcaSlicer 2.5.3, a test profile showed only Direct Drive SF and HF.
+After saving SF pressure advance from 0.02 to 0.075, two-way **Preview sync**
+proposed a per-variant update. HF stayed at 0.03. A separate read of the saved
+profile against its verified backup confirmed all 124 hidden values across
+31 settings. This test used synthetic inventory and stopped at Preview.
 Please include your Orca/PipSpool versions and the exact reported error when
 reporting a problem in [GitHub Issues](https://github.com/Gadonk/pipspool-orcaslicer/issues).
 
@@ -154,15 +157,91 @@ Bambu Studio's native edit/save was needed to queue a cloud update in local
 testing. Cloud read-back and availability on the printer touchscreen remain
 unverified. This feature is disabled by default.
 
+## Live Link, SliceSync and RFID
+
+Open **Live Link → Configure connections**, enter a name and printer address,
+choose the connection type, and use **Use Orca selection** to bind the current
+printer preset. Save the connection, then choose **Refresh printer state**.
+The table gives separate answers to three questions. Which spool does the
+slot refer to? Does the printer detect filament? Does it report filament loaded?
+**Unknown** means the printer supplied insufficient evidence for that answer.
+
+| Connection | What to expect |
+| --- | --- |
+| Klipper / Moonraker | Reads the active Spoolman spool. Happy Hare can also report gate assignments and sensor state when available. |
+| Bambu LAN | Reads local tray information. Verify the printer certificate fingerprint before trusting it and connecting with the LAN access code. |
+| OctoPrint | Reads printer state. Reporting spool IDs requires OctoPrint’s Spoolman plugin and access to its settings. |
+| PrusaLink | Reads printer status. You can record a slot’s spool number manually. |
+
+**Check a slice.** Enable **Check stock after slicing (experimental)** on the
+connection, set your reserve in grams, and keep PipSpool open while slicing.
+On OrcaSlicer 2.5.0 through 2.5.3, **SliceSync** compares the estimated grams
+per identified spool with its remaining weight and your reserve. It can flag
+either a shortage for the print or a roll that would finish below your reserve.
+Start with a simple plate. Painted models, custom layer routing and other
+jobs whose tool assignments cannot be verified may have no result. Your
+printer integration continues to handle consumption and active-spool tracking.
+
+**Record a loadout.** Choose **Preview recorded loadout** to inspect the spool
+and slot assignments. On Spoolman 0.27.0 or 0.27.1, **Apply recorded loadout
+to Spoolman** saves the reviewed mapping in PipSpool’s loadout field. This
+requires an explicit Apply even when a slice produced the preview.
+
+**Identify a roll.** Use **RFID lookup** to search the spool’s `tag` extra
+field or its native Spoolman tag. A small RFID plate on a coloured roll marks
+a fresh, verified printer match. When a supported printer reports a new hardware
+tag and confirms filament is present or loaded, choose **Link existing spool**
+for a roll already in your inventory. Choose **Add new spool** for a new roll,
+then select its Filament and enter its net capacity and remaining grams. Both
+actions require Spoolman 0.27.0 or 0.27.1. A Bambu tray UUID alone cannot
+identify the physical tag. Duplicate or ambiguous tags require review.
+
+## Separate tuning for a printer and nozzle
+
+Select your saved printer preset and the spool’s ordinary PipSpool filament
+profile in Orca. Open **Sync printer/nozzle calibration**, choose the spool
+and preview the changes. When creating a calibration you can choose an installed
+system filament preset as its base, for example the manufacturer’s PLA preset.
+The ordinary spool profile stays available across printers.
+
+Apply the preview and select the new filament profile manually in Orca after
+the requested restart. Flow ratio, pressure advance, maximum volumetric speed
+and XY/Z shrinkage can be shared through Spoolman 0.27.0 or 0.27.1 for that
+physical spool, exact printer preset name and nozzle diameter. For example,
+one PETG roll can have a different pressure advance on each of three printers.
+Save edits in Orca, then preview and apply again to share them. On another
+installation, use the same spool, printer preset name and diameter to retrieve
+the calibration. Conflicting edits are kept for review. The base preset choice
+is local to each installation.
+
+## Experimental profile loading and U1 loadout
+
+- **Load new profiles without restarting Orca** is off by default under
+  **Settings → Experimental profile loading**. On a host with the required
+  local-bundle API, synchronize a new spool from the PipSpool page to make its
+  profile available in Orca’s chooser. Use **Save As** to edit a bundled preset.
+  Existing ordinary profiles use the usual restart workflow. If another saved
+  preset inherits from an ordinary managed profile, PipSpool reports that
+  dependency before a rename, duplicate cleanup or archive cleanup.
+- On the **Snapmaker U1**, enable **Experimental U1 loadout** to map recorded
+  toolheads to the active project’s filament slots. Open **Apply U1 loadout**
+  and review each spool ID and matching preset in **Preview loadout**. Apply
+  rechecks the mappings and selects verified presets in the current Orca project.
+  Physical loading remains a printer operation. Hardware confirmation is pending.
+
 ## PipSpool dashboard
 
 The integrated PipSpool page brings daily controls and useful information into
 one place:
 
-- Clear connection health with Happy or Sad Pip artwork.
+- Clear connection health with Happy or Sad Pip artwork. The original numbered
+  gate tiles fit eight across on wide screens. In **Settings → Display**, choose
+  an adaptive, full-width or fixed-maximum layout. **Show empty gate tiles** is
+  on by default. Switch it off to hide empty tiles and keep the original numbers.
 - A saved theme selector beside **Feedback**, with built-in palettes and optional local wallpaper.
-- Searchable active-spool overview with remaining weight, nozzle temperature and
-  bed temperature.
+- Searchable active-spool inventory with grams inside each remaining-filament bar.
+  Multicolour spools show their ordered colours in PipSpool and use their first
+  colour for the Orca preset.
 - A compact **Columns** menu with saved visibility choices for Filament,
   Manufacturer, Colour, Nozzle, Bed and Remaining.
 - Optional Gate/Toolhead and Profile status columns, plus direct spool-number
@@ -254,7 +333,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-2.2.35-py3-none-any.whl` from the
+1. Download `pipspool-3.0.0-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
@@ -263,6 +342,9 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 4. Disable any previous locally installed PipSpool or development copy, then
    activate the new copy and follow the connection steps above. Local packages
    have their own Orca identity; only one PipSpool copy should be active.
+
+Orca may download NumPy on first activation. Let its dependency installation
+finish before opening PipSpool.
 
 The setup window opens automatically only when no valid settings have been
 saved. It remains available through the dashboard's **Settings** button or PipSpool's setup action. PipSpool stores
@@ -341,9 +423,9 @@ or configure the printer's macros.
 
 ### Choose your profile naming
 
-Open **PipSpool Settings → Profile naming** and reorder these placeholders:
+Open **PipSpool Settings → Display → Profile naming** and reorder these placeholders:
 
-- `{spool_id}`: required exactly once; renders as `(#42)`.
+- `{spool_id}`: required exactly once. The default displays spool 42 as `(#42)`.
 - `{material}`: the Spoolman material.
 - `{name}`: the filament name without a repeated leading material.
 - `{vendor}`: the manufacturer.
@@ -360,6 +442,12 @@ to all active spools. Existing profiles are matched by spool ID and renamed whil
 preserving unrelated Orca adjustments. Unreadable or mismatched existing files
 are preserved with a visible error instead of being overwritten.
 
+For names that sort by spool number, set **Minimum spool ID digits** from 0 to
+10. The default 0 uses the natural number of digits. With a minimum of 3, a
+new profile for spool 4 starts with `(#004)` in the default format. Longer IDs
+keep all their digits. Changing only the minimum keeps existing profile names
+as saved. Spoolman continues to identify that spool as 4.
+
 PipSpool preserves unrelated Orca-specific profile adjustments. Advanced-field
 synchronization remembers the last agreed value so it can identify which side
 changed. The dashboard direction limits which edits can be applied in that run.
@@ -370,8 +458,8 @@ Use **Preview sync** to choose a supported resolution.
 
 These are active areas of investigation and improvement, not release promises:
 
-- Reloading changed filament profiles inside OrcaSlicer without requiring a
-  restart, if the evolving plugin API provides a safe supported method.
+- Extending compatibility testing for experimental bundle reloads and printer
+  connections across Orca versions and physical printer setups.
 - More useful dashboard feedback and controls while keeping the page simple.
 - Broader compatibility testing as OrcaSlicer's plugin API changes.
 - Improving material-profile matching and advanced-field coverage based on
@@ -384,7 +472,7 @@ Suggestions and reproducible test cases are welcome in
 
 ## Compatibility
 
-PipSpool 2.2.35 supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
+PipSpool 3.0.0 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
 and macOS Apple Silicon. Use OrcaSlicer 2.5.3, 2.5.0–2.5.2, or a compatible RC build for
 consolidated permission requests and automatic background inventory loading.
 Compatibility guards retain manual synchronization and the existing first-use
@@ -535,7 +623,7 @@ times depend on the server and still need native Orca measurement.
 
 ## Privacy and release safety
 
-Version 2.2.35 uses one universal wheel of about 4 MB, with bundled artwork and
+Version 3.0.0 uses one universal wheel of about 4 MB, with bundled artwork and
 six translation catalogs stored as separate local package resources. Interface
 translation uses these bundled files without an external translation service.
 Release workflows validate the wheel's metadata, file hashes, source, resources
@@ -543,8 +631,10 @@ and upload size before creating a draft or contacting Orca Cloud. Packaging does
 not determine Orca Cloud's security rating; that rating comes from Orca Cloud's
 own review.
 
-PipSpool synchronizes with the Spoolman address saved in its settings. Its
-installed-version notice also checks the public GitHub release API. The public
+PipSpool synchronizes with the Spoolman address saved in its settings. Live
+Link reads the local printer connections you configure and keeps their
+credentials on your machine. PipSpool also checks the public GitHub release API
+for its installed-version notice. The public
 source defaults to `http://localhost:7912`; configure your actual server address
 during setup. GitHub Actions rejects private development addresses from release
 artifacts. The universal wheel is checked for valid Python syntax and complete
