@@ -13,22 +13,22 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.1
+## PipSpool 3.0.2
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
 **Spools**, **Live Link**, **SliceSync** and **RFID lookup**.
 
-Want to know whether the roll on your printer can finish a plate? Connect the
-printer in **Live Link**, then turn on the experimental stock check. If you use
-the same roll on several machines, you can also keep separate printer and nozzle
-calibrations in Spoolman and choose the matching profile in Orca.
+Want to know whether the roll on your printer can finish a plate? Open
+**Printer connections**, then enable **Check stock after slicing (experimental)**
+for your connection. If you use the same roll on several machines, you can also
+keep separate printer and nozzle calibrations in Spoolman and choose the matching
+profile in Orca.
 
-In 3.0.1, the release wheel loads its helpers directly from the PipSpool package.
-When upgrading an older installation, PipSpool looks for saved settings in its
-own installation folders.
+PipSpool 3.0.2 adds OrcaSlicer 2.5.4 support for the experimental SliceSync
+stock check.
 
-[Get started](#install-and-connect) · [Changes in 3.0.1](CHANGELOG.md#301---2026-12-11)
+[Get started](#install-and-connect) · [Changes in 3.0.2](CHANGELOG.md#302---2026-12-16)
 
 ## At a glance
 
@@ -177,9 +177,10 @@ slot refer to? Does the printer detect filament? Does it report filament loaded?
 | OctoPrint | Reads printer state. Reporting spool IDs requires OctoPrint’s Spoolman plugin and access to its settings. |
 | PrusaLink | Reads printer status. You can record a slot’s spool number manually. |
 
-**Check a slice.** Enable **Check stock after slicing (experimental)** on the
-connection, set your reserve in grams, and keep PipSpool open while slicing.
-On OrcaSlicer 2.5.0 through 2.5.3, **SliceSync** compares the estimated grams
+**Check a slice.** Open **Printer connections** and enable **Check stock after
+slicing (experimental)** for your connection. Set your reserve in grams and keep
+PipSpool open while slicing.
+On OrcaSlicer 2.5.0 through 2.5.4, **SliceSync** compares the estimated grams
 per identified spool with its remaining weight and your reserve. It can flag
 either a shortage for the print or a roll that would finish below your reserve.
 Start with a simple plate. Painted models, custom layer routing and other
@@ -337,7 +338,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.1-py3-none-any.whl` from the
+1. Download `pipspool-3.0.2-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
@@ -476,7 +477,7 @@ Suggestions and reproducible test cases are welcome in
 
 ## Compatibility
 
-PipSpool 3.0.1 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
+PipSpool 3.0.2 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
 and macOS Apple Silicon. Use OrcaSlicer 2.5.3, 2.5.0–2.5.2, or a compatible RC build for
 consolidated permission requests and automatic background inventory loading.
 Compatibility guards retain manual synchronization and the existing first-use
@@ -627,7 +628,7 @@ times depend on the server and still need native Orca measurement.
 
 ## Privacy and release safety
 
-Version 3.0.1 uses one universal wheel of about 4 MB, with bundled artwork and
+Version 3.0.2 uses one universal wheel of about 4 MB, with bundled artwork and
 six translation catalogs stored as separate local package resources. Interface
 translation uses these bundled files without an external translation service.
 Release workflows validate the wheel's metadata, file hashes, source, resources

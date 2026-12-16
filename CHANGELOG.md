@@ -2,6 +2,12 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.2] - 2026-12-16
+
+# | New release 3.0.2! On OrcaSlicer 2.5.4? SliceSync’s experimental stock check now works there too. Open Printer connections, enable Check stock after slicing (experimental), keep PipSpool open and give it a slice! See the changelog for details. |
+
+Experimental SliceSync now supports the stock check on OrcaSlicer 2.5.4. Open **Printer connections**, enable **Check stock after slicing (experimental)** for your connection and keep PipSpool open while slicing. [Issue #29](https://github.com/Gadonk/pipspool-orcaslicer/issues/29)
+
 ## [3.0.1] - 2026-12-11
 
 The PipSpool wheel now imports its bundled helpers directly from its own Python package. This removes the standalone development loader and its writes to Python’s shared module table from the wheel.
