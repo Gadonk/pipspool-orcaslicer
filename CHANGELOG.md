@@ -2,6 +2,14 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.3] - 2026-12-18
+
+# | New release 3.0.3! Small fixes for smoother updates. PipSpool now loads the new code after an upgrade, and SliceSync keeps the reason for a skipped stock check visible after printer refresh. See the changelog for details! |
+
+- Corrected an upgrade case where Python reused cached code from the previous PipSpool wheel.
+- SliceSync shows the specific reason it skipped a stock check in the SliceSync tab and in Printer connections. The reason remains visible after a printer-state refresh. A new slice or printer connection clears it. [Issue #29](https://github.com/Gadonk/pipspool-orcaslicer/issues/29)
+- Experimental stock checks support OrcaSlicer 2.5.0 through 2.5.4. Some slices still lack the project or tool data that PipSpool needs to verify them.
+
 ## [3.0.2] - 2026-12-16
 
 # | New release 3.0.2! On OrcaSlicer 2.5.4? SliceSync’s experimental stock check now works there too. Open Printer connections, enable Check stock after slicing (experimental), keep PipSpool open and give it a slice! See the changelog for details. |
