@@ -2,6 +2,20 @@
 
 These builds are for manual testing with a disposable OrcaSlicer project. Keep the stable PipSpool copy disabled while testing a development build. Install the wheel from **Plugins → Install local plugin** and look for the amber **Development build** notice.
 
+## PipSpool 3.0.3-dev.9 for issue #29
+
+[Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev9-py3-none-any.whl) for the Orca 2.5.4 INDX retest.
+
+This universal development wheel keeps the dev.7 Windows Slot Sync changes. It adds SliceSync support for Orca 2.5.4 projects that retain an earlier model's native temporary backup directory. PipSpool still requires a fresh verified slice and matching export events before it reads that output.
+
+1. Install the wheel in a separate OrcaSlicer 2.5.4 test profile and confirm the amber dev.9 notice. Disable other PipSpool copies and any automatic slot assignment during the check.
+2. On Windows, run **Slot Sync** without a saved loopback socket permission. Confirm PipSpool stays active. Preview and apply the expected mappings in Prepare. For the reported INDX setup, **T0 → slot 1 → #3**, **T7 → slot 8 → #4**, and empty **T4** should leave slot 5 alone.
+3. For SliceSync, enable experimental stock checks in **Printer connections** and leave that window open. On a disposable plate, make a fresh slice of a simple unpainted model from the managed preset in slot 1. Unused slots can share a generic preset. Report the estimated grams and spool ID, or the exact refusal if the check is skipped. See whether the result stays visible after printer refresh. No print or loadout Apply is needed.
+
+Both test suites and a replay of retained Orca 2.5.4 G-code passed. A live INDX retest remains pending.
+
+SHA-256 `7ebb8f39b317ff4aabb5c52a8495bf328c6c72c96517a91323dd269e4e970589`
+
 ## PipSpool 3.0.3-dev.7 for issue #29
 
 [Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev7-py3-none-any.whl) for the Windows Slot Sync retest.
