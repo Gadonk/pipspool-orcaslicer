@@ -2,6 +2,19 @@
 
 These builds are for manual testing with a disposable OrcaSlicer project. Keep the stable PipSpool copy disabled while testing a development build. Install the wheel from **Plugins → Install local plugin** and look for the amber **Development build** notice.
 
+## PipSpool 3.0.3-dev.7 for issue #29
+
+[Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev7-py3-none-any.whl) for the Windows Slot Sync retest.
+
+This universal test build runs Slot Sync on Orca's Script worker without creating an asyncio loop. It also lets a slice use distinct presets while unused slots share a default preset. A repeated preset still prevents a stock check if any of its slots are used.
+
+1. In a separate OrcaSlicer 2.5.4 test profile, disable other PipSpool installs and other automatic slot assignment. Install the wheel via **Plugins -> Install local plugin** and confirm the amber dev.7 notice.
+2. On Windows, use a test profile without a saved loopback socket permission. Run **Slot Sync**. Check that PipSpool stays active and that Orca only asks for any required remote printer or Spoolman access. Retry Slot Sync after approving the relevant host if needed.
+3. Preview and apply the INDX loadout. Verify the expected assignments in Prepare. For the reported setup, **T0 -> slot 1 -> #3**, **T7 -> slot 8 -> #4**, and **T4 -> slot 5** keeps its existing preset while empty. Close Slot Sync and open it again.
+4. If testing SliceSync, keep **Printer connections** open with experimental stock checks enabled. Slice an unpainted model from a uniquely named spool in slot 1 while unused slots share one default preset. Report the exact stock-check message. Native-output verification can still refuse that slice, so the Windows launch check is the priority. No print is needed.
+
+SHA-256 `03844ac20021d65833fe25f9f1c35f6078794f9a2408db21a40b1d0cab506fa8`
+
 ## 3.0.3-dev.6 for issue #29
 
 [Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev6-py3-none-any.whl) for the INDX retest. This build corrects the Moonraker request error in dev.3. Expected connection and permission failures show a message in Orca’s Plugins window and keep PipSpool active. SliceSync also shows why it skipped a stock check.
