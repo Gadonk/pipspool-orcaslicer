@@ -2,6 +2,20 @@
 
 These builds are for manual testing with a disposable OrcaSlicer project. Keep the stable PipSpool copy disabled while testing a development build. Install the wheel from **Plugins → Install local plugin** and look for the amber **Development build** notice.
 
+## PipSpool 3.0.3-dev.10 for issue #29
+
+[Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev10-py3-none-any.whl) for the Orca 2.5.4 dialog contrast check.
+
+This development wheel restores readable text in PipSpool Settings and Printer connections when OrcaSlicer uses its light theme.
+
+1. Install the wheel in a separate OrcaSlicer 2.5.4 test profile and confirm the amber dev.10 notice. Set the **OrcaSlicer** theme to light with **PipSpool Classic** selected.
+2. Open **PipSpool Settings**. Check **Language**, **Server address**, the name format, and their fields and buttons.
+3. Open **Printer connections**. Check the headings, saved connection list, text fields, checkbox labels, and table headers. Switch Orca to dark and reopen both dialogs.
+
+The SliceSync routing refusal on the INDX is under investigation.
+
+SHA-256 `c9327d24096bf3d1ca928d928daf06a0de87ade61880b370530c0eabf2b7d497`
+
 ## PipSpool 3.0.3-dev.9 for issue #29
 
 [Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev9-py3-none-any.whl) for the Orca 2.5.4 INDX retest.
