@@ -2,6 +2,16 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.4] - 2026-12-19
+
+# | New release 3.0.4! A little easier on the eyes. PipSpool Settings and Printer connections are readable with Orca's light theme. SliceSync also handles fresh Orca 2.5.4 slices that reuse a backup folder or share presets on unused slots. See the changelog for details! |
+
+- SliceSync accepts a reused OrcaSlicer 2.5.4 backup folder when a fresh slice and matching export events verify the native output.
+- Unused filament slots can share a default preset. A preset shared with a used slot still prevents ambiguous spool attribution.
+- Settings and Printer connections keep readable labels and controls when OrcaSlicer uses its light theme. [Issue #29](https://github.com/Gadonk/pipspool-orcaslicer/issues/29)
+
+SliceSync stock checks remain experimental on OrcaSlicer 2.5.0 through 2.5.4. The INDX physical-routing case is still under test.
+
 ## [3.0.3] - 2026-12-18
 
 # | New release 3.0.3! Small fixes for smoother updates. PipSpool now loads the new code after an upgrade, and SliceSync keeps the reason for a skipped stock check visible after printer refresh. See the changelog for details! |
