@@ -2,6 +2,19 @@
 
 These builds are for manual testing with a disposable OrcaSlicer project. Keep the stable PipSpool copy disabled while testing a development build. Install the wheel from **Plugins → Install local plugin** and look for the amber **Development build** notice.
 
+## PipSpool 3.0.3-dev.12 for issue #29
+
+[Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev12-py3-none-any.whl) for the INDX stock-check retest.
+
+This build accepts OrcaSlicer 2.5.4's verified logical routing update for the reported INDX setup. SliceSync still shows physical presence as **Unknown** for these estimates.
+
+1. In a separate OrcaSlicer 2.5.4 test profile, disable other PipSpool copies, install this wheel and check the amber dev.12 notice.
+2. With experimental stock checks enabled, open **SliceSync** once after starting Orca. Slice the same unpainted object using slot 8 / spool #4. If Orca asks to read the generated slice file, approve that file and reslice.
+3. Slice the two-object plate using slots 1 / #3 and 8 / #4, or your three-slot test plate. Compare each spool's estimate with Orca's grams. Check **Present** shows **Unknown** and the recorded loadout preview stays empty.
+4. Report the rows you see or quote the first refusal. No print or loadout Apply is needed.
+
+SHA-256 `ba6a84e6c558b1a0cc4450d0825f6dbda02b413b5229a61f89e6e81d296c201d`
+
 ## PipSpool 3.0.3-dev.11 for issue #29
 
 [Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev11-py3-none-any.whl) for the Orca 2.5.4 INDX stock-check retest.
