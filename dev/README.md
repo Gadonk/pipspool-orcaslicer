@@ -2,6 +2,19 @@
 
 These builds are for manual testing with a disposable OrcaSlicer project. Keep the stable PipSpool copy disabled while testing a development build. Install the wheel from **Plugins → Install local plugin** and look for the amber **Development build** notice.
 
+## PipSpool 3.0.3-dev.14 for issue #29
+
+[Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev14-py3-none-any.whl) for the INDX reslice check.
+
+SliceSync recognizes a logical slot index that OrcaSlicer 2.5.4 can carry over from an earlier INDX slice. The estimate uses the spools consumed by the current slice.
+
+1. In a separate OrcaSlicer 2.5.4 test profile, disable the other PipSpool copies, install this wheel, and check for the amber dev.14 notice. After any Orca Cloud update, check that the stable copy is still disabled.
+2. Open **SliceSync** once. In one unpainted project, slice a plate using slots 3 and 8. Delete the slot 3 object or assign it to slot 8, then slice the same plate again without opening a new project.
+3. Confirm only slot 8 / spool #4 appears in SliceSync and its grams match Orca. The supplied export used **13.31 g**. **Present** should show **Unknown** and **Apply recorded loadout** should stay disabled.
+4. If Orca asks to read the generated slice file, approve it and reslice. No print is needed.
+
+SHA-256 `d5ff059d21414474fee50fe806b9c9fa889e70372e1ee3a76c4f9a8ce30ab85f`
+
 ## PipSpool 3.0.3-dev.13 for issue #29
 
 [Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev13-py3-none-any.whl) for the SliceSync weight display check.
