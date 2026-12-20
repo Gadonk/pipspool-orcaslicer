@@ -2,6 +2,18 @@
 
 These builds are for manual testing with a disposable OrcaSlicer project. Keep the stable PipSpool copy disabled while testing a development build. Install the wheel from **Plugins → Install local plugin** and look for the amber **Development build** notice.
 
+## PipSpool 3.0.3-dev.13 for issue #29
+
+[Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev13-py3-none-any.whl) for the SliceSync weight display check.
+
+SliceSync's workspace now displays gram amounts with up to two decimal places. Stock and reserve decisions use the original values.
+
+1. Install the wheel in a separate OrcaSlicer 2.5.4 test profile and confirm the amber dev.13 notice. Disable other PipSpool copies while testing.
+2. Open **SliceSync** once after starting Orca and repeat a supported unpainted slice. Check that the **Remaining** column shows a compact value such as **478.13 g** and that the estimate still matches Orca.
+3. If Orca asks to read the new slice file, approve that file and reslice. The INDX stock-only check should show **Present** as **Unknown**. No print or loadout Apply is needed.
+
+SHA-256 `94b3c1db0e5442974c4db3cb8df14d205bbd7aef53f0e964271caadb418c7298`
+
 ## PipSpool 3.0.3-dev.12 for issue #29
 
 [Download the universal wheel](https://raw.githubusercontent.com/Gadonk/pipspool-orcaslicer/main/dev/pipspool-3.0.3.dev12-py3-none-any.whl) for the INDX stock-check retest.
