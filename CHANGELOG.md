@@ -2,6 +2,16 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.5] - 2026-12-20
+
+# | New release 3.0.5! SliceSync is a little smoother on INDX. It now checks stock for supported Klipper setups in Orca 2.5.4, even after you switch filaments and reslice the same plate. Gram amounts are tidier, too. See the changelog for details! |
+
+- Show SliceSync stock estimates for supported legacy Klipper filament maps in OrcaSlicer 2.5.4, including the reported eight-tool INDX setup.
+- After changing filament assignments on the same plate, accept the logical index Orca can retain on an unused slot. Estimates cover the spools used in the current slice.
+- Display SliceSync gram values with up to two decimal places. Stock and reserve comparisons retain their full precision. [Issue #29](https://github.com/Gadonk/pipspool-orcaslicer/issues/29)
+
+SliceSync remains experimental on OrcaSlicer 2.5.0 through 2.5.4. The legacy Klipper stock check shows physical presence as **Unknown** and leaves the recorded loadout preview empty.
+
 ## [3.0.4] - 2026-12-19
 
 # | New release 3.0.4! A little easier on the eyes. PipSpool Settings and Printer connections are readable with Orca's light theme. SliceSync also handles fresh Orca 2.5.4 slices that reuse a backup folder or share presets on unused slots. See the changelog for details! |
