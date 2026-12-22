@@ -2,6 +2,14 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.6] - 2026-12-22
+
+# | New release 3.0.6! Slot Sync is here! Open it in Orca for your Moonraker printer, preview the spool presets for each tool, and apply the assignments you approve. Handy for INDX and other supported Klipper setups. See the changelog for details! |
+
+- Add manual **Slot Sync** for a saved Moonraker connection linked to the active Orca printer preset and the same Spoolman server.
+- Preview printer tools and Orca slots, then apply verified installed presets. Empty, mixed and ambiguous slots and existing printer/nozzle calibrations are protected.
+- Slot Sync updates preset selections in the current Orca project. Reads from Moonraker and Spoolman verify the spool assignments. [Issue #31](https://github.com/Gadonk/pipspool-orcaslicer/issues/31)
+
 ## [3.0.5] - 2026-12-20
 
 # | New release 3.0.5! SliceSync is a little smoother on INDX. It now checks stock for supported Klipper setups in Orca 2.5.4, even after you switch filaments and reslice the same plate. Gram amounts are tidier, too. See the changelog for details! |

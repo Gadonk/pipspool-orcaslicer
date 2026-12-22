@@ -13,7 +13,7 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.5
+## PipSpool 3.0.6
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
@@ -25,12 +25,11 @@ for your connection. If you use the same roll on several machines, you can also
 keep separate printer and nozzle calibrations in Spoolman and choose the matching
 profile in Orca.
 
-PipSpool 3.0.5 shows SliceSync stock estimates for supported OrcaSlicer 2.5.4
-Klipper filament maps, including the reported eight-tool INDX setup. It also
-handles reslicing the same plate after changing filament assignments and shows
-gram amounts with up to two decimal places.
+PipSpool 3.0.6 adds manual **Slot Sync** for supported Klipper and Moonraker
+setups. Preview the matching Spoolman presets for the tools on your connected
+printer, then apply the slot assignments you approve in the open Orca project.
 
-[Get started](#install-and-connect) · [Changes in 3.0.5](CHANGELOG.md#305---2026-12-20)
+[Get started](#install-and-connect) · [Changes in 3.0.6](CHANGELOG.md#306---2026-12-22)
 
 ## At a glance
 
@@ -193,6 +192,13 @@ estimates from the identified spool presets. Physical presence stays
 **Unknown**, and the slice cannot create a recorded loadout preview.
 Your printer integration continues to handle consumption and active-spool tracking.
 
+**Sync project slots from a Klipper printer.** In **Printer connections**,
+select a saved Moonraker connection linked to the active Orca printer preset
+and confirm that it uses the same Spoolman server. Install the spool profiles
+first. Open **Slot Sync** from PipSpool's plugin actions and review the suggested
+slots. Choose **Preview loadout**, then **Apply slot assignments**. Empty tools,
+ambiguous matches and existing printer/nozzle calibrations are protected.
+
 **Record a loadout.** Choose **Preview recorded loadout** to inspect the spool
 and slot assignments. On Spoolman 0.27.0 or 0.27.1, **Apply recorded loadout
 to Spoolman** saves the reviewed mapping in PipSpool’s loadout field. This
@@ -344,7 +350,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.5-py3-none-any.whl` from the
+1. Download `pipspool-3.0.6-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
@@ -483,7 +489,7 @@ Suggestions and reproducible test cases are welcome in
 
 ## Compatibility
 
-PipSpool 3.0.5 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
+PipSpool 3.0.6 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
 and macOS Apple Silicon. Use OrcaSlicer 2.5.3, 2.5.0–2.5.2, or a compatible RC build for
 consolidated permission requests and automatic background inventory loading.
 Compatibility guards retain manual synchronization and the existing first-use
@@ -634,7 +640,7 @@ times depend on the server and still need native Orca measurement.
 
 ## Privacy and release safety
 
-Version 3.0.5 uses one universal wheel of about 4 MB, with bundled artwork and
+Version 3.0.6 uses one universal wheel of about 4 MB, with bundled artwork and
 six translation catalogs stored as separate local package resources. Interface
 translation uses these bundled files without an external translation service.
 Release workflows validate the wheel's metadata, file hashes, source, resources
