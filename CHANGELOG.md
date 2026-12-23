@@ -2,6 +2,13 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.7] - 2026-12-23
+
+# | New release 3.0.7! On INDX, SliceSync can check the slot your slice uses after you move a spool, even when the old slot still has the same preset. Slot Sync now shows the selected preset after Apply. See the changelog for details! |
+
+- **SliceSync:** For supported legacy Klipper maps in OrcaSlicer 2.5.4, use the consumed slot when it shares its verified filament identity with an unused slot. Physical presence stays unknown. [Issue #32](https://github.com/Gadonk/pipspool-orcaslicer/issues/32)
+- **Slot Sync:** Refresh the **Current preset** column after Orca confirms the assignment, so the preview shows the verified result of Apply. [Issue #31](https://github.com/Gadonk/pipspool-orcaslicer/issues/31)
+
 ## [3.0.6] - 2026-12-22
 
 # | New release 3.0.6! Slot Sync is here! Open it in Orca for your Moonraker printer, preview the spool presets for each tool, and apply the assignments you approve. Handy for INDX and other supported Klipper setups. See the changelog for details! |
