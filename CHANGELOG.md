@@ -2,6 +2,14 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.8] - 2026-12-24
+
+# | New release 3.0.8! PipSpool can sync uniform nozzle temperatures across older profile copies with a verified layout. Skipped fields are easier to spot, and printer setup shows where to approve your address once in Orca. See the changelog for details! |
+
+- **Temperature sync:** Reconcile account and default copies when their own system parent verifies the same single-extruder layout. Uniform updates keep the existing single-value format. Ambiguous layouts and nonuniform writes to a single-value copy remain protected. [Issue #23](https://github.com/Gadonk/pipspool-orcaslicer/issues/23)
+- **Sync reports:** List protected missing-variant-map skips under **Skipped fields** with the tuning group name.
+- **Printer access:** Show where to approve the saved printer URL once in Orca after saving an HTTP connection or when a printer read is blocked. Spoolman errors retain separate guidance. [Issue #32](https://github.com/Gadonk/pipspool-orcaslicer/issues/32)
+
 ## [3.0.7] - 2026-12-23
 
 # | New release 3.0.7! On INDX, SliceSync can check the slot your slice uses after you move a spool, even when the old slot still has the same preset. Slot Sync now shows the selected preset after Apply. See the changelog for details! |
