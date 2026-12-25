@@ -2,6 +2,12 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.9] - 2026-12-25
+
+# | New release 3.0.9! PipSpool can sync again after Orca creates empty machine and process folders in its local preset bundle. See the changelog for details! |
+
+- **Local preset bundles:** Accept empty machine and process folders that Orca creates after a restart in a verified PipSpool-owned bundle. **Preview sync** and **Synchronize now** work with live loading enabled or disabled. Unexpected content remains protected. [Issue #23](https://github.com/Gadonk/pipspool-orcaslicer/issues/23)
+
 ## [3.0.8] - 2026-12-24
 
 # | New release 3.0.8! PipSpool can sync uniform nozzle temperatures across older profile copies with a verified layout. Skipped fields are easier to spot, and printer setup shows where to approve your address once in Orca. See the changelog for details! |
