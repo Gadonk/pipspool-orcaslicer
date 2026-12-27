@@ -2,6 +2,12 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.10] - 2026-12-27
+
+# | New release 3.0.10! Slot Sync now reads spool IDs from the Creality K2 Plus CFS on compatible community firmware when Moonraker's lane data has no IDs. See the changelog for details! |
+
+- **Slot Sync:** When valid Moonraker lane data supplies no spool IDs, read the reported IDs of occupied physical CFS slots from the ready Creality K2 Plus community firmware Box API. Lane IDs still take precedence. Empty slots, the external spool, and an active print remap produce no assignments from this fallback. [Issue #34](https://github.com/Gadonk/pipspool-orcaslicer/issues/34)
+
 ## [3.0.9] - 2026-12-25
 
 # | New release 3.0.9! PipSpool can sync again after Orca creates empty machine and process folders in its local preset bundle. See the changelog for details! |
