@@ -13,7 +13,7 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.10
+## PipSpool 3.0.11
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
@@ -47,7 +47,11 @@ In 3.0.10, **Slot Sync** can read the spool IDs for occupied CFS slots on a
 Creality K2 Plus running compatible community firmware when Moonraker
 returns valid lane data with no spool IDs.
 
-[Get started](#install-and-connect) · [Changes in 3.0.10](CHANGELOG.md#3010---2026-12-27)
+In 3.0.11, **Live Link** shows CANVAS lanes on compatible COSMOS setups
+and matches the Spoolman IDs already assigned by the printer once you
+confirm that both use the same Spoolman server.
+
+[Get started](#install-and-connect) · [Changes in 3.0.11](CHANGELOG.md#3011---2026-12-28)
 
 ## At a glance
 
@@ -195,6 +199,12 @@ slot refer to? Does the printer detect filament? Does it report filament loaded?
 | Bambu LAN | Reads local tray information. Verify the printer certificate fingerprint before trusting it and connecting with the LAN access code. |
 | OctoPrint | Reads printer state. Reporting spool IDs requires OctoPrint’s Spoolman plugin and access to its settings. |
 | PrusaLink | Reads printer status. You can record a slot’s spool number manually. |
+
+**View CANVAS lanes.** For a compatible COSMOS setup, select the saved Klipper /
+Moonraker connection in **Printer connections**, confirm that the printer uses
+the same Spoolman server, then choose **Refresh printer state**. Live Link reads
+the existing lane assignments. Continue to assign spools in your printer's
+interface.
 
 **Check a slice.** Open **Printer connections** and enable **Check stock after
 slicing (experimental)** for your connection. Set your reserve in grams and keep
@@ -373,7 +383,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.10-py3-none-any.whl` from the
+1. Download `pipspool-3.0.11-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
@@ -512,7 +522,7 @@ Suggestions and reproducible test cases are welcome in
 
 ## Compatibility
 
-PipSpool 3.0.10 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
+PipSpool 3.0.11 uses one wheel for Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
 and macOS Apple Silicon. Use OrcaSlicer 2.5.3, 2.5.0–2.5.2, or a compatible RC build for
 consolidated permission requests and automatic background inventory loading.
 Compatibility guards retain manual synchronization and the existing first-use
@@ -663,7 +673,7 @@ times depend on the server and still need native Orca measurement.
 
 ## Privacy and release safety
 
-Version 3.0.10 uses one universal wheel of about 4 MB, with bundled artwork and
+Version 3.0.11 uses one universal wheel of about 4 MB, with bundled artwork and
 six translation catalogs stored as separate local package resources. Interface
 translation uses these bundled files without an external translation service.
 Release workflows validate the wheel's metadata, file hashes, source, resources

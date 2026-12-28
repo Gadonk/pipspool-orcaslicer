@@ -2,6 +2,12 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.11] - 2026-12-28
+
+# | New release 3.0.11! Live Link now shows CANVAS lanes on compatible COSMOS setups and matches the Spoolman IDs already assigned by the printer. Thanks to gashog7 for testing! |
+
+- **Live Link:** Show CANVAS lanes on compatible COSMOS setups and read the Spoolman IDs already assigned by the printer. Confirm the same Spoolman server in **Printer connections** before matching IDs to inventory. Live Link reads saved assignments without writing to the printer. Tested with simulated responses. A retest on the reporter's hardware is pending. [Issue #33](https://github.com/Gadonk/pipspool-orcaslicer/issues/33)
+
 ## [3.0.10] - 2026-12-27
 
 # | New release 3.0.10! Slot Sync now reads spool IDs from the Creality K2 Plus CFS on compatible community firmware when Moonraker's lane data has no IDs. See the changelog for details! |
