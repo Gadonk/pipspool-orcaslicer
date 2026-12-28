@@ -13,7 +13,7 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.11
+## PipSpool 3.0.12
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
@@ -51,7 +51,13 @@ In 3.0.11, **Live Link** shows CANVAS lanes on compatible COSMOS setups
 and matches the Spoolman IDs already assigned by the printer once you
 confirm that both use the same Spoolman server.
 
-[Get started](#install-and-connect) · [Changes in 3.0.11](CHANGELOG.md#3011---2026-12-28)
+In 3.0.12, **From Orca** can repair a new profile that inherited the wrong
+nozzle temperature. Save the correct values in your source profile, then use
+**Preview sync** to review **First layer** and **Other layers** separately.
+Choose the saved source for each variant. Each temperature must agree across
+the verified variants of a single extruder.
+
+[Get started](#install-and-connect) · [Changes in 3.0.12](CHANGELOG.md#3012---2026-12-28)
 
 ## At a glance
 
@@ -269,7 +275,9 @@ is local to each installation.
 - **Load new profiles without restarting Orca** is off by default under
   **Settings → Experimental profile loading**. On a host with the required
   local-bundle API, synchronize a new spool from the PipSpool page to make its
-  profile available in Orca’s chooser. Use **Save As** to edit a bundled preset.
+  profile available in Orca’s chooser. Look under **Bundle presets > PipSpool**
+  for new bundled profiles. Older copies may still appear under **User presets**.
+  Use **Save As** to edit a bundled preset.
   Existing ordinary profiles use the usual restart workflow. If another saved
   preset inherits from an ordinary managed profile, PipSpool reports that
   dependency before a rename, duplicate cleanup or archive cleanup.
@@ -383,7 +391,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.11-py3-none-any.whl` from the
+1. Download `pipspool-3.0.12-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.

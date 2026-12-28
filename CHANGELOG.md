@@ -2,6 +2,12 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.12] - 2026-12-28
+
+# | New release 3.0.12! Got a new spool stuck on the wrong temperature? From Orca can now apply your saved first-layer and other-layer temperatures when all variants agree. Distinct calibrations stay protected. Thanks to HappyPants9999 for tracking this down! |
+
+- **From Orca** can now repair missing first-layer and other-layer nozzle temperatures on newly created spool profiles that inherited a uniform temperature from a verified single-extruder parent. Choose the saved source in Preview. Each field can have its own value, and differing variant calibrations remain protected. [Issue #23](https://github.com/Gadonk/pipspool-orcaslicer/issues/23)
+
 ## [3.0.11] - 2026-12-28
 
 # | New release 3.0.11! Live Link now shows CANVAS lanes on compatible COSMOS setups and matches the Spoolman IDs already assigned by the printer. Thanks to gashog7 for testing! |
