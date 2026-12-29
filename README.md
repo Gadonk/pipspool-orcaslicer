@@ -13,17 +13,31 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.12
+## PipSpool 3.0.13
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
-**Spools**, **Live Link**, **SliceSync** and **RFID lookup**.
+**Spools**, **Live Link**, **Slot Sync**, **SliceSync** and **RFID lookup**.
 
 Want to know whether the roll on your printer can finish a plate? Open
 **Printer connections**, then enable **Check stock after slicing (experimental)**
 for your connection. If you use the same roll on several machines, you can also
 keep separate printer and nozzle calibrations in Spoolman and choose the matching
 profile in Orca.
+
+In 3.0.13, choose **Slot Sync > Preview loadout** in the sidebar to compare
+the current and proposed presets without changing your project. To apply
+changes, press **Space** in Prepare, search for **Slot Sync**, review the
+assignments in the plugin action and choose **Apply**.
+
+In **Two-way**, **Save field selection** asks before updating Spoolman.
+**Cancel** saves only your preferences. **OK** can create fields and write
+values immediately. In **From Orca** and **From Spoolman**, saving the selection
+only saves preferences. Use **Preview sync** to review changes first.
+For a shared tuning conflict, check the affected spool IDs and choose a
+source only if its settings suit the group. Compare first-layer and other-layer
+temperatures separately. Brackets show distinct variant values, a dash
+indicates a missing scalar value and a question mark means unreadable data.
 
 PipSpool 3.0.6 adds manual **Slot Sync** for supported Klipper and Moonraker
 setups. Preview the matching Spoolman presets for the tools on your connected
@@ -57,7 +71,7 @@ nozzle temperature. Save the correct values in your source profile, then use
 Choose the saved source for each variant. Each temperature must agree across
 the verified variants of a single extruder.
 
-[Get started](#install-and-connect) · [Changes in 3.0.12](CHANGELOG.md#3012---2026-12-28)
+[Get started](#install-and-connect) · [Changes in 3.0.13](CHANGELOG.md#3013---2026-12-29)
 
 ## At a glance
 
@@ -215,13 +229,13 @@ interface.
 **Check a slice.** Open **Printer connections** and enable **Check stock after
 slicing (experimental)** for your connection. Set your reserve in grams and keep
 PipSpool open while slicing.
-On OrcaSlicer 2.5.0 through 2.5.4, **SliceSync** compares the estimated grams
+On OrcaSlicer 2.5.0 through 2.5.5, **SliceSync** compares the estimated grams
 per identified spool with its remaining weight and your reserve. It can flag
 either a shortage for the print or a roll that would finish below your reserve.
 Start with a simple plate. Painted models, custom layer routing and other
 jobs whose tool assignments cannot be verified may be skipped. Read the reason
 in the SliceSync tab or under **Slice stock check** in Printer connections.
-For supported legacy Klipper maps in OrcaSlicer 2.5.4, SliceSync shows stock
+For supported legacy Klipper maps in OrcaSlicer 2.5.4 and 2.5.5, SliceSync shows stock
 estimates from the identified spool presets. Physical presence stays
 **Unknown**, and the slice cannot create a recorded loadout preview.
 Your printer integration continues to handle consumption and active-spool tracking.
@@ -391,7 +405,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.12-py3-none-any.whl` from the
+1. Download `pipspool-3.0.13-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.

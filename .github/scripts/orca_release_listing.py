@@ -90,6 +90,12 @@ def make_metadata(version, notes, live):
     if not BANNER.fullmatch(description[start:end]):
         raise ValueError("The release heading in the live listing has an unexpected format.")
     updated = description[:start] + release_banner(version, notes) + description[end:]
+    if version == "3.0.13":
+        updated = updated.replace(
+            "Experimental SliceSync supports OrcaSlicer 2.5.0 through 2.5.4.",
+            "Experimental SliceSync supports OrcaSlicer 2.5.0 through 2.5.5.",
+            1,
+        )
     if not 100 <= len(updated) <= 10_000:
         raise ValueError("The updated listing must be between 100 and 10,000 characters.")
     changelog = notes.encode("utf-8")[:4000].decode("utf-8", errors="ignore")

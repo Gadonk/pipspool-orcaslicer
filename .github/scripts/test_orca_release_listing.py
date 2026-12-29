@@ -38,6 +38,16 @@ def example_listing():
 
 
 class OrcaReleaseListingTests(unittest.TestCase):
+    def test_3013_updates_only_the_banner_and_slice_range(self):
+        live = example_listing()
+        sentence = "Experimental SliceSync supports OrcaSlicer 2.5.0 through 2.5.4."
+        live["description"] += "\n\n" + sentence + " Other notes about 2.5.4."
+        banner = "# | New release 3.0.13! Preview your loadout. |"
+        expected = live["description"].replace(OLD_HEADING, banner).replace(
+            sentence, sentence.replace("2.5.4", "2.5.5")
+        )
+        self.assertEqual(make_metadata("3.0.13", banner, live)["description"], expected)
+
     def banner(self, metadata, version=NEXT_VERSION):
         matches = [line for line in metadata["description"].splitlines()
                    if line.startswith("# | New release ")]

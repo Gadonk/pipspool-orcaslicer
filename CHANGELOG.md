@@ -2,6 +2,14 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.13] - 2026-12-29
+
+# | New release 3.0.13! Slot Sync now has a sidebar preview, and SliceSync works with Orca 2.5.5! You can save your field choices without updating Spoolman, and shared tuning conflicts are easier to read. Thanks to everyone testing with real printers and spools! |
+
+- **Save field selection** asks before writing to Spoolman in Two-way mode. Cancel saves the field choices locally. One-way modes save preferences only. Shared tuning conflicts identify the affected spools, and the temperature summary separates first-layer and other-layer values. [#23](https://github.com/Gadonk/pipspool-orcaslicer/issues/23)
+- **Slot Sync** now has a read-only sidebar preview for supported Moonraker setups. To change presets, open the separate Slot Sync action and review the assignments before choosing Apply. [#32](https://github.com/Gadonk/pipspool-orcaslicer/issues/32)
+- **SliceSync** supports OrcaSlicer 2.5.5. Keep PipSpool open while slicing. Stock checks leave inventory and printer assignments unchanged. [#33](https://github.com/Gadonk/pipspool-orcaslicer/issues/33)
+
 ## [3.0.12] - 2026-12-28
 
 # | New release 3.0.12! Got a new spool stuck on the wrong temperature? From Orca can now apply your saved first-layer and other-layer temperatures when all variants agree. Distinct calibrations stay protected. Thanks to HappyPants9999 for tracking this down! |
