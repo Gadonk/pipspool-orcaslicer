@@ -2,6 +2,13 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.14] - 2026-12-30
+
+# | New release 3.0.14! Got a CANVAS spool that shows up in Live Link but says No in SliceSync? SliceSync now checks the lane sensor, so a spool can show as present even when it is not loaded into the toolhead. Thanks to gashog7 for helping track this down! |
+
+- Fixed **SliceSync** showing **Present: No** for spools that **Live Link** correctly identified in CANVAS lanes on compatible COSMOS setups. When the printer is ready and one lane matches the active spool, SliceSync uses that lane's sensor. Missing or ambiguous lane evidence displays as **Unknown**. [Issue #33](https://github.com/Gadonk/pipspool-orcaslicer/issues/33)
+- This changes the presence display only. Estimated grams, stock checks, loaded status and the safeguards for assigning spools to tools are unchanged.
+
 ## [3.0.13] - 2026-12-29
 
 # | New release 3.0.13! Slot Sync now has a sidebar preview, and SliceSync works with Orca 2.5.5! You can save your field choices without updating Spoolman, and shared tuning conflicts are easier to read. Thanks to everyone testing with real printers and spools! |

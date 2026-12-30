@@ -13,7 +13,7 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.13
+## PipSpool 3.0.14
 
 Open **Spools** to see each roll’s colours and remaining grams. The connection
 status and numbered toolheads stay at the top as you switch between **Overview**,
@@ -71,7 +71,7 @@ nozzle temperature. Save the correct values in your source profile, then use
 Choose the saved source for each variant. Each temperature must agree across
 the verified variants of a single extruder.
 
-[Get started](#install-and-connect) · [Changes in 3.0.13](CHANGELOG.md#3013---2026-12-29)
+[Get started](#install-and-connect) · [Changes in 3.0.14](CHANGELOG.md#3014---2026-12-30)
 
 ## At a glance
 
@@ -225,6 +225,12 @@ Moonraker connection in **Printer connections**, confirm that the printer uses
 the same Spoolman server, then choose **Refresh printer state**. Live Link reads
 the existing lane assignments. Continue to assign spools in your printer's
 interface.
+
+In 3.0.14, **SliceSync** uses the CANVAS lane sensor for **Present** when
+the printer is ready and exactly one lane matches the active spool. A roll
+can be present in a lane while **Loaded** in Live Link still says **No**.
+If the sensor reading or lane match is unclear, expect **Unknown**.
+Lane presence alone never assigns a spool to a tool.
 
 **Check a slice.** Open **Printer connections** and enable **Check stock after
 slicing (experimental)** for your connection. Set your reserve in grams and keep
@@ -405,7 +411,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.13-py3-none-any.whl` from the
+1. Download `pipspool-3.0.14-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
