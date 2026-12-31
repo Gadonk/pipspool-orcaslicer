@@ -2,6 +2,13 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.15] - 2026-12-31
+
+# | New release 3.0.15! One toolhead on one printer and eight on another? PipSpool now shows the counts you saved, even before you assign a spool. Restart Orca after saving a printer to request access at startup. SliceSync can also ask for its folder up front on Orca 2.5.4 and 2.5.5. Thanks for the reports, HappyPants9999! |
+
+- **Printer Gates/Toolheads** now uses the manual toolhead count for each saved printer on the current Spoolman server. With **Show empty gate tiles** enabled, printers appear even before you assign a spool. Assignments above the saved count stay visible with their original numbers. [#35](https://github.com/Gadonk/pipspool-orcaslicer/issues/35)
+- **Printer permissions** now include saved HTTP and HTTPS printer hosts for the current server at startup. Restart Orca after adding a connection. With SliceSync enabled for the active connection, Orca 2.5.4 and 2.5.5 can also request read access to the Orca model backup folder, covering dated subfolders. Review each requested host and folder before approving. Orca may ask again after an update. [#36](https://github.com/Gadonk/pipspool-orcaslicer/issues/36)
+
 ## [3.0.14] - 2026-12-30
 
 # | New release 3.0.14! Got a CANVAS spool that shows up in Live Link but says No in SliceSync? SliceSync now checks the lane sensor, so a spool can show as present even when it is not loaded into the toolhead. Thanks to gashog7 for helping track this down! |
