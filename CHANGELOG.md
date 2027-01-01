@@ -2,6 +2,14 @@
 
 All notable PipSpool changes are documented here.
 
+## [3.0.16] - 2027-01-01
+
+# | New release 3.0.16! Slot Sync now finds matching presets in your PipSpool bundle. SliceSync can ask for folder access at startup, and a single toolhead no longer stretches across the whole dashboard. Thanks to HappyPants9999 for testing and helping track these down! |
+
+- **Slot Sync** now checks both user presets and verified PipSpool bundle presets in the sidebar preview and the separate Slot Sync action. Ambiguous matches stay unavailable. The warning about unsaved filament edits names the filament when possible and explains how an older project can trigger it. [#32](https://github.com/Gadonk/pipspool-orcaslicer/issues/32)
+- **SliceSync** can request read access to the Orca model backup folder at startup even when Orca loads the plugin on a background thread. Select your saved printer, enable stock checking and restart Orca. Review the requested hosts and folder before approving. [#36](https://github.com/Gadonk/pipspool-orcaslicer/issues/36)
+- **Printer Gates/Toolheads** keeps the same tile width on short rows as on a full row of eight. Gate numbers and assignments stay unchanged. [#35](https://github.com/Gadonk/pipspool-orcaslicer/issues/35)
+
 ## [3.0.15] - 2026-12-31
 
 # | New release 3.0.15! One toolhead on one printer and eight on another? PipSpool now shows the counts you saved, even before you assign a spool. Restart Orca after saving a printer to request access at startup. SliceSync can also ask for its folder up front on Orca 2.5.4 and 2.5.5. Thanks for the reports, HappyPants9999! |

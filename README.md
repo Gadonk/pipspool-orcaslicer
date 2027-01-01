@@ -13,7 +13,12 @@ PipSpool is maintained by **Donko** and designed for printers where Klipper,
 Moonraker, Happy Hare or another Spoolman integration already handles real-time
 filament usage.
 
-## PipSpool 3.0.15
+## PipSpool 3.0.16
+
+**Slot Sync** checks user presets and profiles in your own PipSpool bundle.
+If a preset is missing, check that it is visible, compatible and unique for
+that spool. If Orca reports unsaved filament edits, review the named filament
+in Prepare. An older project can hold settings that differ from the saved preset.
 
 **Printer Gates/Toolheads** uses the manual count in **Printer connections**.
 Keep **Show empty gate tiles** enabled to see printers without assigned spools.
@@ -80,7 +85,7 @@ nozzle temperature. Save the correct values in your source profile, then use
 Choose the saved source for each variant. Each temperature must agree across
 the verified variants of a single extruder.
 
-[Get started](#install-and-connect) · [Changes in 3.0.15](CHANGELOG.md#3015---2026-12-31)
+[Get started](#install-and-connect) · [Changes in 3.0.16](CHANGELOG.md#3016---2027-01-01)
 
 ## At a glance
 
@@ -420,7 +425,7 @@ dashboard appearance; selecting a theme does not synchronize or rename profiles.
 
 ### Manual installation
 
-1. Download `pipspool-3.0.15-py3-none-any.whl` from the
+1. Download `pipspool-3.0.16-py3-none-any.whl` from the
    [latest GitHub release](https://github.com/Gadonk/pipspool-orcaslicer/releases/latest).
    The same wheel supports Windows x86-64, Linux x86-64, Linux ARM64, macOS Intel
    and macOS Apple Silicon. Select the wheel directly; do not unpack it or run pip.
